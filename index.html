@@ -132,9 +132,11 @@ body{
   background:#ece7de;
   box-shadow:inset 0 0 0 1px rgba(120,100,80,.10);
   padding:10px;
-  display:grid;
-  place-items:center;
-  min-height:180px;
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin-inline:auto;
+  min-height:120px;
   overflow:hidden;
 }
 #view{display:block;max-width:100%;border-radius:8px;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
@@ -345,6 +347,9 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
 }
 @media (hover:none){ .kbd-hint{display:none} }
 @media (hover:hover){ .touch-hint{display:none} }
+@media (min-width:900px) and (min-height:740px){
+  main{margin-block:auto}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -546,8 +551,11 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   }
 
   function previewGeometry(){
-    var host = view.parentElement;
-    var avail = Math.max(120, host.clientWidth - 20);
+    var frameEl = view.parentElement;
+    var holder = frameEl.parentElement;
+    var cs = window.getComputedStyle(frameEl);
+    var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    var avail = Math.max(120, (holder.clientWidth || 320) - padX - 4);
     var maxH = Math.min(Math.round(window.innerHeight * 0.52), 520);
     var scale = Math.min(avail / st.w, maxH / st.h);
     if (!isFinite(scale) || scale <= 0) scale = 1;
